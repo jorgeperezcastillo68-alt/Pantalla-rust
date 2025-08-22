@@ -82,8 +82,8 @@
   <script>
     const hora = new Date().getHours();
     const fondo = (hora >= 6 && hora < 18)
-      ? 'gx8iWffpWHv4LnBxWiTtY.jpeg'
-      : 'AR3V1KiRqn1FUXyL3GnaF.jpeg';
+      ? 'https://i.postimg.cc/Y0G4kNgz/gx8i-Wffp-WHv4-Ln-Bx-Wi-Tt-Y.webp' // Mañana
+      : 'https://i.postimg.cc/dt36kgR5/AR3-V1-Ki-Rqn1-FUXy-L3-Gna-F.jpg'; // Noche
 
     document.body.style.backgroundImage = `url('${fondo}')`;
 
@@ -91,13 +91,8 @@
     const boton = document.getElementById('toggleAudio');
 
     boton.addEventListener('click', () => {
-      if (audio.muted) {
-        audio.muted = false;
-        boton.textContent = '🔊 Silenciar música';
-      } else {
-        audio.muted = true;
-        boton.textContent = '🔈 Activar música';
-      }
+      audio.muted = !audio.muted;
+      boton.textContent = audio.muted ? '🔈 Activar música' : '🔊 Silenciar música';
     });
   </script>
 </body>
