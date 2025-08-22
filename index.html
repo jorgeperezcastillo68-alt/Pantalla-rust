@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bienvenido a Arklife: Tierra de Nadie</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      text-shadow: 2px 2px 5px #000;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      text-shadow: 1px 1px 3px #000;
+      margin-bottom: 30px;
+    }
+
+    .loader {
+      border: 8px solid #333;
+      border-top: 8px solid #e74c3c;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      animation: spin 1.5s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    audio {
+      display: none;
+    }
+
+    #toggleAudio {
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      box-shadow: 2px 2px 5px #000;
+    }
+
+    #toggleAudio:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Arklife: Tierra de Nadie ⚡</h1>
+  <p>¡Prepárate para sobrevivir... ¡y dominar!</p>
+  <div class="loader"></div>
+
+  <button id="toggleAudio">🔊 Silenciar música</button>
+
+  <audio id="musica" autoplay loop>
+    <source src="https://media1.vocaroo.com/mp3/19JJXy3iYPcm" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const hora = new Date().getHours();
+    const fondo = (hora >= 6 && hora < 18)
+      ? 'gx8iWffpWHv4LnBxWiTtY.jpeg'
+      : 'AR3V1KiRqn1FUXyL3GnaF.jpeg';
+
+    document.body.style.backgroundImage = `url('${fondo}')`;
+
+    const audio = document.getElementById('musica');
+    const boton = document.getElementById('toggleAudio');
+
+    boton.addEventListener('click', () => {
+      if (audio.muted) {
+        audio.muted = false;
+        boton.textContent = '🔊 Silenciar música';
+      } else {
+        audio.muted = true;
+        boton.textContent = '🔈 Activar música';
+      }
+    });
+  </script>
+</body>
+</html>
